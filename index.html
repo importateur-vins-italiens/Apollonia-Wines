@@ -644,6 +644,19 @@ footer .in>p{justify-self:end;text-align:right;max-width:26em}
 @media(min-width:901px){#p-presentation .lux-pres-photo{position:sticky!important;top:var(--hdr,110px);align-self:start;min-height:calc(100svh - var(--hdr,110px))!important}}
 @media(max-width:900px){#p-presentation .lux-pres-photo{padding:40px 24px 8px!important}#p-presentation .lux-pres-photo img{width:min(72%,300px)!important}}
 </style>
+<style id="align-fix">
+/* Alignements : traits et bouteilles (2026-12-07) */
+@media(min-width:821px){
+.pg .fr{align-items:start!important}
+#p-selection .dom:nth-child(odd) .dom-txt{padding-right:0!important}
+#p-selection .dom:nth-child(even) .dom-txt{padding-left:0!important}
+}
+.wl .cuvee h3{min-height:2lh;display:flex;align-items:center;justify-content:center;margin:0}
+@media(max-width:820px){
+.lux-caption h3{min-height:2lh;line-height:1.25}
+.lux-caption>div{align-self:flex-start}
+}
+</style>
 </head><body>
 <header class="top">
 <div class="in">
