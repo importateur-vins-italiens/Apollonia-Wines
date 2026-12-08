@@ -693,31 +693,27 @@ h1:not(.ttl-it),h2,h3,h4,.vh,.sub{letter-spacing:.03em!important}
 .cc-time li{grid-template-columns:56px minmax(0,1fr);gap:10px;padding-left:16px}
 }
 </style>
-<style id="toscane-pyr">
-.pyr{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-auto-rows:minmax(132px,auto);column-gap:36px;margin:26px 0 8px}
-.pyr-t{grid-column:1;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding-bottom:16px;margin-bottom:5px}
-.pyr-t span{font-family:'Bodoni Moda',Georgia,serif;text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;line-height:1.2}
-.pyr-t1{grid-row:1;background:#742838;color:#fbf6ee;clip-path:polygon(41% 0,59% 0,73% 100%,27% 100%)}
-.pyr-t2{grid-row:2;background:#a0606d;color:#fbf6ee;clip-path:polygon(27% 0,73% 0,86.5% 100%,13.5% 100%)}
-.pyr-t3{grid-row:3;background:#d8c6a2;color:#742838;clip-path:polygon(13.5% 0,86.5% 0,100% 100%,0 100%)}
-.pyr-i{grid-column:2;display:flex;flex-direction:column;justify-content:center;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:5px}
-.pyr-i1{grid-row:1}.pyr-i2{grid-row:2}.pyr-i3{grid-row:3;border-bottom:0}
-.cc .pyr-n{font-family:'Bodoni Moda',Georgia,serif;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin:0 0 6px}
-.cc .pyr-spec{font-size:.9rem;line-height:1.5;margin:0 0 4px}
-.cc .pyr-sty{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.12rem;line-height:1.35;margin:0 0 8px}
-.pyr .cc-ex{border-top:0;padding-top:0;align-self:flex-start;border-bottom:1px solid currentColor;padding-bottom:3px}
-@media(max-width:700px){
-.pyr{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;column-gap:0}
-.pyr-t{grid-column:1;height:78px;padding-bottom:12px;max-width:340px;width:100%;justify-self:center}
-.pyr-t span{font-size:.8rem}
-.pyr-t1 span br{display:none}
-.pyr-t1{clip-path:polygon(32% 0,68% 0,78% 100%,22% 100%)}
-.pyr-t2{clip-path:polygon(22% 0,78% 0,89% 100%,11% 100%)}
-.pyr-t3{clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
-.pyr-i{grid-column:1}
-.pyr-i1{grid-row:4;margin-top:18px;border-top:1px solid var(--line)}.pyr-i2{grid-row:5}.pyr-i3{grid-row:6}
-.pyr-i::before{content:"";display:block;width:26px;height:8px;margin-bottom:10px}
-.pyr-i1::before{background:#742838}.pyr-i2::before{background:#a0606d}.pyr-i3::before{background:#d8c6a2}
+<style id="toscane-pyr3">
+.pyr3{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:24px;margin:34px 0 10px;align-items:start}
+.pyr3-svg{width:340px;height:auto;display:block}
+.pyr3-col{display:grid;grid-template-rows:repeat(3,175px);margin-top:-7px}
+.pyr3-i{align-self:center}
+.pyr3-i1{padding-left:0}.pyr3-i2{padding-left:44px}.pyr3-i3{padding-left:88px}
+.cc .pyr3-n{font-family:'Bodoni Moda',Georgia,serif;text-transform:uppercase;letter-spacing:.1em;font-size:1.08rem;color:var(--wine);margin:0 0 8px}
+.cc .pyr3-n span{color:var(--ink)}
+.pyr3-i ul{list-style:none;margin:0 0 8px;padding:0}
+.pyr3-i li{position:relative;font-size:.88rem;line-height:1.45;padding:1px 0 1px 13px}
+.pyr3-i li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--wine)}
+.pyr3-i li:nth-child(2){margin-left:8px}.pyr3-i li:nth-child(3){margin-left:16px}.pyr3-i li:nth-child(4){margin-left:24px}
+.pyr3-ex{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media(max-width:760px){
+.pyr3{grid-template-columns:1fr}
+.pyr3-svg{width:200px;margin:0 auto 18px}
+.pyr3-col{grid-template-rows:none;gap:22px}
+.pyr3-i2,.pyr3-i3{padding-left:0}
+.pyr3-i li:nth-child(n){margin-left:0}
+.cc .pyr3-n span{display:block;font-size:.8rem;letter-spacing:.16em;margin-bottom:2px}
+.pyr3-i{border-top:1px solid var(--line);padding-top:16px!important}
 }
 </style>
 </head><body>
@@ -831,7 +827,7 @@ h1:not(.ttl-it),h2,h3,h4,.vh,.sub{letter-spacing:.03em!important}
 </div>
 <h3 class="cc-h">La pyramide de la qualité</h3>
 <p>Depuis la réforme de 2013-2014, l’appellation compte trois niveaux. Au sommet, la Gran Selezione, issue uniquement des raisins du domaine, d’une seule vigne ou des meilleures parcelles : elle représente environ 6 % de la production.</p>
-<div class="pyr"><div class="pyr-t pyr-t1"><span>Gran <br/>Selezione</span></div><div class="pyr-t pyr-t2"><span>Riserva</span></div><div class="pyr-t pyr-t3"><span>Annata</span></div><div class="pyr-i pyr-i1"><p class="pyr-n">Gran Selezione</p><p class="pyr-spec">Sangiovese 90 % minimum (cépages autochtones) · 30 mois de vieillissement minimum, dont 3 en bouteille · 13 % vol. minimum</p><p class="pyr-sty">Fruité, épicé, enveloppant : un vin de grande longévité.</p><a class="cc-ex" href="#volpaia">Notre cuvée : Coltassala</a></div><div class="pyr-i pyr-i2"><p class="pyr-n">Riserva</p><p class="pyr-spec">Sangiovese 80 % minimum · 24 mois de vieillissement minimum, dont 3 en bouteille · 12,5 % vol. minimum</p><p class="pyr-sty">Fruité et fin, structure, matière et persistance.</p><a class="cc-ex" href="#volpaia">Notre cuvée : Volpaia Riserva</a></div><div class="pyr-i pyr-i3"><p class="pyr-n">Annata</p><p class="pyr-spec">Sangiovese 80 % minimum · 12 mois de vieillissement minimum · 12 % vol. minimum</p><p class="pyr-sty">Fruité, fin et équilibré, d’une belle buvabilité.</p><a class="cc-ex" href="#volpaia">Notre cuvée : Volpaia Chianti Classico</a></div></div>
+<div class="pyr3"><svg class="pyr3-svg" viewBox="0 0 400 680" role="img" aria-label="Pyramide de la qualité du Chianti Classico : Annata à la base, Riserva au milieu, Gran Selezione au sommet"><defs><linearGradient id="pyL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a23a55"/><stop offset="1" stop-color="#86293f"/></linearGradient><linearGradient id="pyR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e2234"/><stop offset="1" stop-color="#561a29"/></linearGradient><radialGradient id="pyS"><stop offset="0" stop-color="#3b2a20" stop-opacity=".26"/><stop offset="1" stop-color="#3b2a20" stop-opacity="0"/></radialGradient></defs><ellipse cx="200" cy="640" rx="200" ry="30" fill="url(#pyS)"/><g><polygon points="200.0,20.0 200.0,20.0 200.0,187.3 146.0,170.0" fill="url(#pyL)"/><polygon points="200.0,20.0 200.0,20.0 254.0,170.0 200.0,187.3" fill="url(#pyR)"/><polyline points="200.0,20.0 200.0,187.3" stroke="#d6b884" stroke-opacity=".35" stroke-width="1" fill="none"/></g><g><polygon points="146.0,226.0 200.0,243.3 254.0,226.0 200.0,208.7" fill="#4a1622"/><polygon points="146.0,226.0 200.0,243.3 200.0,410.6 92.0,376.0" fill="url(#pyL)"/><polygon points="200.0,243.3 254.0,226.0 308.0,376.0 200.0,410.6" fill="url(#pyR)"/><polyline points="200.0,243.3 200.0,410.6" stroke="#d6b884" stroke-opacity=".35" stroke-width="1" fill="none"/></g><g><polygon points="92.0,432.0 200.0,466.6 308.0,432.0 200.0,397.4" fill="#4a1622"/><polygon points="92.0,432.0 200.0,466.6 200.0,633.8 38.0,582.0" fill="url(#pyL)"/><polygon points="200.0,466.6 308.0,432.0 362.0,582.0 200.0,633.8" fill="url(#pyR)"/><polyline points="200.0,466.6 200.0,633.8" stroke="#d6b884" stroke-opacity=".35" stroke-width="1" fill="none"/></g></svg><div class="pyr3-col"><div class="pyr3-i pyr3-i1"><p class="pyr3-n"><span>Chianti Classico</span> Gran Selezione</p><ul><li>Sangiovese 90 % minimum, cépages autochtones 10 % max.</li><li>Une seule vigne ou les meilleures parcelles du domaine</li><li>Vieillissement de 30 mois minimum, dont 3 en bouteille</li><li>Mention possible de l’unité géographique sur l’étiquette</li></ul><a class="pyr3-ex" href="#volpaia">Notre cuvée : Coltassala →</a></div><div class="pyr3-i pyr3-i2"><p class="pyr3-n"><span>Chianti Classico</span> Riserva</p><ul><li>Sangiovese 80 % minimum, autres cépages 20 % max.</li><li>Vieillissement de 24 mois minimum, dont 3 en bouteille</li><li>12,5 % vol. minimum</li></ul><a class="pyr3-ex" href="#volpaia">Notre cuvée : Volpaia Riserva →</a></div><div class="pyr3-i pyr3-i3"><p class="pyr3-n"><span>Chianti Classico</span> Annata</p><ul><li>Sangiovese 80 % minimum, autres cépages 20 % max.</li><li>Vieillissement de 12 mois minimum</li><li>12 % vol. minimum</li></ul><a class="pyr3-ex" href="#volpaia">Notre cuvée : Volpaia Chianti Classico →</a></div></div></div>
 <h3 class="cc-h">Le terroir</h3>
 <p>Un haut plateau couvert de chênes, de châtaigniers et de pins, ponctué de cyprès. Le climat est continental : hivers froids, étés secs et brûlants, brises légères et bons écarts de température entre le jour et la nuit.</p>
 <p>Les sols changent beaucoup d’une zone à l’autre : galestro (schiste argileux) vers San Casciano, argilo-calcaire à Greve, grès « macigno » le long des Monts du Chianti, où se trouve Radda, alberese calcaire au centre-sud et tuf à Castelnuovo Berardenga. Presque partout, la terre est riche en cailloux. Depuis 2023, onze unités géographiques additionnelles (UGA), dont Radda, peuvent figurer sur l’étiquette des Gran Selezione.</p>
