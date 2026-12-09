@@ -853,6 +853,13 @@ a.app:hover{border-color:var(--wine);transform:translateY(-3px)}
 button.btn{font-family:var(--cap)}
 </style>
 <style id="nav-xp">@media(max-width:560px){header.top nav ul{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:20px!important;row-gap:2px!important}header.top nav li{text-align:center}}</style>
+<style id="dg-envoi">
+.dg-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.dg-ok{margin:20px 0 0;padding:26px 30px;border:1px solid #a8834f;border-left:4px solid #742838;background:#f6f2eb}
+.dg-ok[hidden]{display:none}
+.dg-ok p{margin:0}
+.dg-ok .dg-ok-k{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:#742838;margin-bottom:6px}
+</style>
 </head><body>
 <header class="top">
 <div class="in">
@@ -1336,20 +1343,26 @@ button.btn{font-family:var(--cap)}
 <li><b>4</b><h3>Et après</h3><p>Les vins dégustés peuvent être commandés à l’issue de la soirée.</p></li>
 </ol>
 <h2 class="sub" id="dg-devis">Demander un devis</h2>
-<form class="dg-form" id="dg-form" onsubmit="return false">
-<div class="dg-toggle"><label><input type="radio" name="dg-type" value="Particulier" checked/> <span>Particulier</span></label><label><input type="radio" name="dg-type" value="Entreprise"/> <span>Entreprise</span></label></div>
+<div class="dg-ok" id="dg-ok" hidden role="status"><p class="dg-ok-k">Grazie !</p><p>Votre demande a bien été envoyée. Un e-mail de confirmation vient de vous être adressé, et nous revenons vers vous très vite avec une proposition et un devis.</p></div>
+<form class="dg-form" id="dg-form" method="POST" action="https://formsubmit.co/apollonia.wines@outlook.com">
+<input type="hidden" name="_subject" value="Nouvelle demande – soirée dégustation"/>
+<input type="hidden" name="_template" value="table"/>
+<input type="hidden" name="_next" value="https://importateur-vins-italiens.github.io/Apollonia-Wines/?envoye=1#degustation"/>
+<input type="hidden" name="_autoresponse" value=""/>
+<input type="text" name="_honey" class="dg-hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+<div class="dg-toggle"><label><input type="radio" name="Type" value="Particulier" checked/> <span>Particulier</span></label><label><input type="radio" name="Type" value="Entreprise"/> <span>Entreprise</span></label></div>
 <div class="dg-grid">
-<label>Nom et prénom<input type="text" name="nom" autocomplete="name" placeholder="Votre nom"/></label>
-<label class="dg-ent"><span>Entreprise <i>(si entreprise)</i></span><input type="text" name="entreprise" autocomplete="organization" placeholder="Nom de l’entreprise"/></label>
-<label>E-mail<input type="email" name="email" autocomplete="email" placeholder="vous@exemple.fr"/></label>
-<label>Téléphone<input type="tel" name="tel" autocomplete="tel" placeholder="06 00 00 00 00"/></label>
-<label>Nombre de personnes<input type="number" name="personnes" min="1" placeholder="Ex. 12"/></label>
-<label>Date souhaitée<input type="text" name="date" placeholder="jj/mm/aaaa"/></label>
-<label class="dg-full">Lieu (ville)<input type="text" name="lieu" placeholder="Ex. Lyon"/></label>
-<label class="dg-full">Votre message<textarea name="message" rows="3" placeholder="Occasion, budget, envies particulières…"></textarea></label>
+<label>Nom et prénom<input type="text" name="Nom" autocomplete="name" placeholder="Votre nom" required/></label>
+<label class="dg-ent"><span>Entreprise <i>(si entreprise)</i></span><input type="text" name="Entreprise" autocomplete="organization" placeholder="Nom de l’entreprise"/></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" placeholder="vous@exemple.fr" required/></label>
+<label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel" placeholder="06 00 00 00 00"/></label>
+<label>Nombre de personnes<input type="number" name="Personnes" min="1" placeholder="Ex. 12" required/></label>
+<label>Date souhaitée<input type="text" name="Date" placeholder="jj/mm/aaaa" required/></label>
+<label class="dg-full">Lieu (ville)<input type="text" name="Lieu" placeholder="Ex. Lyon"/></label>
+<label class="dg-full">Votre message<textarea name="Message" rows="3" placeholder="Occasion, budget, envies particulières…"></textarea></label>
 </div>
-<div class="btns dg-btns"><button type="button" class="btn pri" id="dg-mail">Envoyer la demande par e-mail</button><button type="button" class="btn sec" id="dg-wa">Écrire sur WhatsApp</button></div>
-<p class="dg-note">Devis personnalisé sur demande · apollonia.wines@outlook.com · +33 6 29 74 07 96</p>
+<div class="btns dg-btns"><button type="submit" class="btn pri" id="dg-send">Envoyer la demande</button><button type="button" class="btn sec" id="dg-wa">Écrire sur WhatsApp</button></div>
+<p class="dg-note">Vous recevrez un e-mail de confirmation · Devis personnalisé sur demande · +33 6 29 74 07 96</p>
 </form>
 </div></section>
 <!-- CONTACT -->
@@ -1432,29 +1445,34 @@ button.btn{font-family:var(--cap)}
 <script>
 (()=>{
   const f=document.getElementById("dg-form");if(!f)return;
-  const MAIL="apollonia.wines@outlook.com",WA="33629740796";
-  const ent=f.querySelector(".dg-ent");
-  const typ=()=>(f.querySelector('input[name="dg-type"]:checked')||{}).value||"Particulier";
-  const sync=()=>{ent.hidden=typ()!=="Entreprise";};
-  f.querySelectorAll('input[name="dg-type"]').forEach(r=>r.addEventListener("change",sync));sync();
+  const WA="33629740796";
+  const ent=f.querySelector(".dg-ent"),entIn=ent.querySelector("input");
+  const typ=()=>(f.querySelector('input[name="Type"]:checked')||{}).value||"Particulier";
+  const sync=()=>{const on=typ()==="Entreprise";ent.hidden=!on;entIn.disabled=!on;};
+  f.querySelectorAll('input[name="Type"]').forEach(r=>r.addEventListener("change",sync));sync();
   document.getElementById("dg-go").addEventListener("click",()=>document.getElementById("dg-devis").scrollIntoView({behavior:"smooth",block:"start"}));
-  const v=n=>(f.elements[n]&&f.elements[n].value||"").trim();
-  const body=()=>{
-    const L=["Bonjour,","","Je souhaite un devis pour une soirée dégustation de vins italiens.",""];
-    L.push("Type : "+typ());
+  const v=n=>(f.elements[n]&&!f.elements[n].disabled&&f.elements[n].value||"").trim();
+  const recap=()=>{
+    const L=["Type : "+typ()];
     const add=(k,n)=>{const x=v(n);if(x)L.push(k+" : "+x);};
-    add("Nom","nom");if(typ()==="Entreprise")add("Entreprise","entreprise");
-    add("E-mail","email");add("Téléphone","tel");add("Nombre de personnes","personnes");
-    add("Date souhaitée","date");add("Lieu","lieu");
-    const m=v("message");if(m)L.push("","Message :",m);
-    L.push("","Merci !");return L.join("\n");
+    add("Nom","Nom");add("Entreprise","Entreprise");add("Téléphone","Téléphone");
+    add("Nombre de personnes","Personnes");add("Date souhaitée","Date");add("Lieu","Lieu");
+    const m=v("Message");if(m)L.push("Message : "+m);
+    return L;
   };
-  document.getElementById("dg-mail").addEventListener("click",()=>{
-    location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Demande de devis – soirée dégustation ("+typ()+")")+"&body="+encodeURIComponent(body());
+  f.addEventListener("submit",()=>{
+    f.elements["_autoresponse"].value=["Bonjour,","","Merci pour votre demande de soirée dégustation de vins italiens : nous l’avons bien reçue.","Nous revenons vers vous très rapidement avec une proposition et un devis personnalisé.","","Récapitulatif de votre demande :"].concat(recap(),["","À très bientôt,","Apollonia Wines","apollonia.wines@outlook.com · +33 6 29 74 07 96"]).join("\n");
+    document.getElementById("dg-send").textContent="Envoi en cours…";
   });
   document.getElementById("dg-wa").addEventListener("click",()=>{
-    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(body()),"_blank","noopener");
+    const t=["Bonjour,","Je souhaite un devis pour une soirée dégustation de vins italiens.",""].concat(recap()).join("\n");
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener");
   });
+  if(/[?&]envoye=1/.test(location.search)){
+    const ok=document.getElementById("dg-ok");ok.hidden=false;
+    try{history.replaceState(null,"",location.pathname+"#degustation");}catch(e){}
+    setTimeout(()=>ok.scrollIntoView({block:"center"}),300);
+  }
 })();
 </script>
 </body></html>
