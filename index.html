@@ -860,6 +860,15 @@ button.btn{font-family:var(--cap)}
 .dg-ok p{margin:0}
 .dg-ok .dg-ok-k{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:#742838;margin-bottom:6px}
 </style>
+<style id="pres-sticky">
+@media(min-width:901px){
+#p-presentation .lux-pres{grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important}
+#p-presentation .lux-pres-photo{position:sticky!important;top:0!important;height:100svh!important;min-height:0!important;padding:24px 28px 24px clamp(40px,8vw,140px)!important;justify-content:center!important}
+#p-presentation .lux-pres-photo img{width:min(100%,380px,calc((100svh - 170px)*.8))!important}
+#p-presentation .lux-pres-photo figcaption{margin-top:26px!important}
+#p-presentation .lux-pres-txt{padding-left:clamp(28px,3.5vw,56px)!important;padding-right:clamp(28px,6vw,110px)!important}
+}
+</style>
 </head><body>
 <header class="top">
 <div class="in">
