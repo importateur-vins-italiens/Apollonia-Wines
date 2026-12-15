@@ -246,7 +246,7 @@ function renderShop(){
   h.appendChild(el("h1",D.entreprise.logo?"sr":"",D.entreprise.nom));
   if(D.entreprise.texte){h.appendChild(el("div","rule"));h.appendChild(el("p","",D.entreprise.texte));}
   app.appendChild(h);
-  var ban=el("div","probar");ban.innerHTML='<div class="pb1"><b>Tarif particulier</b><span>Prix en € TTC par bouteille</span></div>';var tete=el("div","tete");tete.appendChild(h);tete.appendChild(ban);app.appendChild(tete);
+  var ban=el("div","probar");ban.innerHTML='<div class="pb1"><b>Bon de commande</b><span>Tarif particulier · Prix en € TTC par bouteille</span></div>';var tete=el("div","tete");tete.appendChild(h);tete.appendChild(ban);app.appendChild(tete);
   D.producteurs.forEach(function(pr,i){
     var s=el("div","prod"),hd=el("div","head");if(pr.logo){var lg=logo(pr.logo,pr.nom);lg.style.height=(pr.taille||150)+"px";hd.appendChild(lg);}
     var tx=el("div");if(!pr.logo)tx.appendChild(el("h2","",pr.nom));if(pr.desc)tx.appendChild(el("p","",pr.desc));
