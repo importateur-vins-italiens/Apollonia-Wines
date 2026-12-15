@@ -237,7 +237,8 @@ function etat(){
   D.producteurs.forEach(function(pr,i){pr.produits.forEach(function(p,j){var nb=q[i+"-"+j]||0,nc=qc[i+"-"+j]||0,cz=Math.max(1,(D.livraison&&D.livraison.caisse)||6),n=nb+nc*cz;if(n>0){bt+=n;var s=n*p.prix;st+=s;lignes.push({n:n,nom:p.nom+(nc?" ("+nc+" caisse"+(nc>1?"s":"")+(nb?" + "+nb+" bouteille"+(nb>1?"s":""):"")+")":""),pr:pr.nom||pr.desc||"",s:s});}});});
   var cb=document.querySelector("[data-livr]"),liv=!!(cb&&cb.checked),L=D.livraison;
   var caisses=Math.ceil(bt/Math.max(1,L.caisse)),g44=!!(liv&&(function(){var m=document.querySelector("[data-meme]"),a=(m&&!m.checked)?"liv":"fact",d="",z="";D.champs.forEach(function(c,i){if((c.adr||"fact")!==a)return;var x=document.getElementById("f"+i);if(!x)return;if(c.type==="departement")d=x.value;if(c.type==="cp")z=x.value;});return /^44( |$)/.test(d)||/^44/.test(z);})()),fl=(liv&&!g44)?caisses*L.prix:0;
-  return {gratuit:g44,lignes:lignes,st:st,liv:liv,caisses:caisses,fl:fl,total:st+fl};
+  var pc=document.querySelector("[data-prem]"),prem=!!(pc&&pc.checked),rem=prem?Math.round(st*10)/100:0;
+  return {gratuit:g44,lignes:lignes,st:st,liv:liv,caisses:caisses,fl:fl,rem:rem,total:st-rem+fl};
 }
 function renderShop(){
   editing=false;bar.hidden=false;app.className="";document.title="Bon de commande – Apollonia Wines";app.innerHTML="";q={};qc={};couleur();
@@ -246,7 +247,7 @@ function renderShop(){
   h.appendChild(el("h1",D.entreprise.logo?"sr":"",D.entreprise.nom));
   if(D.entreprise.texte){h.appendChild(el("div","rule"));h.appendChild(el("p","",D.entreprise.texte));}
   app.appendChild(h);
-  var ban=el("div","probar");ban.innerHTML='<div class="pb1"><b>Tarif professionnel</b><span>Prix en € HT par bouteille</span></div>';var tete=el("div","tete");tete.appendChild(h);tete.appendChild(ban);app.appendChild(tete);
+  var ban=el("div","probar");ban.innerHTML='<div class="pb1"><b>Bon de commande</b><span>Tarif professionnel · Prix en € HT par bouteille</span></div>';var tete=el("div","tete");tete.appendChild(h);tete.appendChild(ban);app.appendChild(tete);
   D.producteurs.forEach(function(pr,i){
     var s=el("div","prod"),hd=el("div","head");if(pr.logo){var lg=logo(pr.logo,pr.nom);lg.style.height=(pr.taille||150)+"px";hd.appendChild(lg);}
     var tx=el("div");if(!pr.logo)tx.appendChild(el("h2","",pr.nom));if(pr.desc)tx.appendChild(el("p","",pr.desc));
@@ -292,6 +293,7 @@ function renderShop(){
     if(c.type==="date")app.appendChild(el("label","",c.label));
     app.appendChild(f);
   });
+  var wp=el("label","chk prem"),fp=el("input");fp.type="checkbox";fp.setAttribute("data-prem","1");fp.onchange=maj;wp.appendChild(fp);wp.appendChild(el("span","","C’est ma première commande : −10 % sur les vins"));app.appendChild(wp);
   app.appendChild(el("h2","","Récapitulatif"));
   var rc=el("div","rc");rc.id="recap";app.appendChild(rc);
   var b=el("div","btns");
@@ -318,6 +320,7 @@ function texte(){
   var e=etat();if(!e.lignes.length)return{txt:"",total:0};
   var txt=D.entreprise.nom+"\n\n"+e.lignes.map(function(x){return x.n+" × "+x.nom+(x.pr?" ("+x.pr+")":"")+" = "+fmt(x.s);}).join("\n")+"\n\nSous-total : "+fmt(e.st);
   if(e.liv)txt+="\nLivraison ("+e.caisses+" caisse"+(e.caisses>1?"s":"")+" × "+fmt(D.livraison.prix)+") : "+(e.gratuit?"offerte":fmt(e.fl));
+  if(e.rem)txt+="\nRemise première commande (−10 %) : − "+fmt(e.rem);
   txt+="\nTotal HT : "+fmt(e.total)+"\n";
   D.champs.forEach(function(c,i){var f=document.getElementById("f"+i);if(!f)return;
     var v=(c.type==="livraison"||c.type==="memeadresse")?(f.checked?"Oui":"Non"):f.value.trim();if(v)txt+="\n"+(c.label||"")+" : "+v;});
@@ -330,7 +333,7 @@ function merci(e){
   app.appendChild(el("p","sub","Nous l’avons bien reçue et nous revenons vers vous rapidement pour la suite."));
   var rc=el("div","rc");
   e.lignes.forEach(function(x){rc.appendChild(row("",x.n+" × "+x.nom,x.pr,fmt(x.s)));});
-  rc.appendChild(row("sep","Sous-total","",fmt(e.st)));
+  rc.appendChild(row("sep","Sous-total","",fmt(e.st)));if(e.rem)rc.appendChild(row("","Remise première commande","−10 % sur les vins","− "+fmt(e.rem)));
   if(e.liv)rc.appendChild(row("","Livraison",e.caisses+" caisse"+(e.caisses>1?"s":"")+" × "+fmt(D.livraison.prix),(e.gratuit?"offerte":fmt(e.fl))));
   rc.appendChild(row("sep tot","Total HT","",fmt(e.total)));
   app.appendChild(rc);
@@ -395,7 +398,7 @@ function maj(){
   if(!e.lignes.length)rc.appendChild(el("p","note","Aucun produit sélectionné."));
   else{
     e.lignes.forEach(function(x){rc.appendChild(row("",x.n+" × "+x.nom,x.pr,fmt(x.s)));});
-    rc.appendChild(row("sep","Sous-total","",fmt(e.st)));
+    rc.appendChild(row("sep","Sous-total","",fmt(e.st)));if(e.rem)rc.appendChild(row("","Remise première commande","−10 % sur les vins","− "+fmt(e.rem)));
     if(e.liv)rc.appendChild(row("","Livraison",e.caisses+" caisse"+(e.caisses>1?"s":"")+" × "+fmt(D.livraison.prix),(e.gratuit?"offerte":fmt(e.fl))));
     rc.appendChild(row("sep tot","Total HT","",fmt(e.total)));
   }
