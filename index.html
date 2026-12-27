@@ -934,6 +934,22 @@ button.btn{font-family:var(--cap)}
 .btn,.app-go,.pyr3-ex,.cards .label i{font-size:var(--t-bouton)!important;font-weight:400!important}
 .sheet .awd span,.sheet .serv span{font-family:'Bodoni Moda',Georgia,serif!important}
 </style>
+<style id="deux-polices">
+/* Deux polices dans les pages : Bodoni Moda droit pour le menu, les titres et les noms de catégories ; Jost pour tout le reste.
+   Cormorant italique uniquement pour le slogan de l'accueil et les citations. */
+/* petits libellés, liens et surtitres : un seul style */
+html:not(#_) :is(.kicker,.crumb,.reg,.dom-reg,.dom-no,.dom-go,.lux-caption small,.lux-land span,.rp-fr,.rp-dom,.rp-go,.pk-go,
+.tech dt,.serv span,.awd span,.coords dt,.art dt,.lg dt,.lg-k,.app-k,.zoom-k,.dh-k,.dom-trio figcaption,.vita-quote figcaption,
+.dg-fr,.dg-go,.dg-steps b,.dg-toggle span,.dg-grid label){font-family:Jost,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:.72rem!important;letter-spacing:.16em!important;text-transform:uppercase!important}
+html:not(#_) :is(.dom-go b,.dg-go b){font-family:inherit!important;font-weight:400!important}
+/* sous-titres italiens */
+html:not(#_) :is(.pk-it,span.it){font-family:Jost,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--t-petit)!important;letter-spacing:.02em!important}
+/* intertitres de Présentation */
+html:not(#_) .lux-pres-h2{font-family:'Bodoni Moda',Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-size:1.5rem!important;letter-spacing:.03em!important}
+/* coordonnées et carte */
+html:not(#_) .coords dd{font-size:var(--t-lead)!important}
+html:not(#_) .sic-map text{font-family:Jost,Arial,sans-serif!important;font-style:normal!important}
+</style>
 </head><body>
 <header class="top">
 <div class="in">
