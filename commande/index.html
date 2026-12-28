@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Bon de commande professionnel pour des vins italiens. Le client choisit les quantités par bouteille et par domaine, voit le total HT, renseigne ses coordonnées, son SIREN et ses adresses de facturation et de livraison. Page élégante beige et bordeaux, façon tarif de cave.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Jost:wght@400&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2320;--mu:#7a6f68;--ac:#8c1c2e;--bd:#e6dfd6;--ac-tx:#fff;
@@ -174,6 +174,17 @@ body{background:#f5f3ed}
 .qtot{margin-top:6px;min-height:1.1em;font:500 .74rem var(--body);color:var(--mu)}
 .qtot b{color:var(--ac);font-weight:600}
 .qtot b{display:inline!important;font:600 .74rem var(--body)!important;color:var(--ac)}
+
+/* DEUX POLICES, comme sur le site : Bodoni Moda pour les titres, Jost pour tout le reste */
+:root:root:root{--body:Jost,Arial,sans-serif;--display:"Bodoni Moda",Didot,Georgia,serif}
+html:not(#_) body,html:not(#_) body *{font-family:var(--body)!important;font-style:normal!important;font-weight:400!important}
+html:not(#_) body :is(h1,h2,.pb1 b){font-family:var(--display)!important;font-optical-sizing:none;font-variation-settings:"opsz" 20;font-size:1.45rem!important;line-height:1.25!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+html:not(#_) body :is(.item .nm b,.item .nm span,.item .nm span.pp,.chk,.chk span,label,.evin,.note,.rl.tot,.qty button){font-size:1rem!important}
+html:not(#_) body :is(.item .nm span.pp,.bar strong,.rl.tot){font-size:1.15rem!important}
+html:not(#_) body :is(.hero p,.prod p,.probar .pb1 span,.probar li,.sous,.btn){font-size:.75rem!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+html:not(#_) body :is(.ql,.ql small,.qtot,.qtot b){font-size:.75rem!important}
+html:not(#_) body .hero p{white-space:normal!important}
+a.btn:not([hidden]){display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>

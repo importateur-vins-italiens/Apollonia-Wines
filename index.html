@@ -914,47 +914,42 @@ button.btn{font-family:var(--cap)}
 </style>
 <style id="pres-mobile">@media(max-width:900px){#p-presentation .lux-pres-photo{order:2;padding-top:8px!important;padding-bottom:48px!important}#p-presentation .lux-pres-txt{order:1;padding-bottom:24px!important}}</style>
 <style id="arrow-svg">.lux-arrow{display:inline-flex;align-items:center;line-height:1}.lux-arrow svg{display:block}</style>
-<style id="textes-unis">
-/* Textes harmonisés : Jost pour tous les textes. Bodoni Moda reste aux titres, catégories et petits libellés ;
-   Cormorant italique au slogan, aux citations et aux accents italiens. */
-:root{--t-lead:1.15rem;--t-corps:1rem;--t-petit:.95rem;--t-bouton:.7rem}
-#p-accueil .home-intro p:nth-child(n),#p-presentation .lux-pres-part>p,.ft-contact a,
-#p-selection .dom-list li,#p-regions .rp-txt,.app-p,.sheet .awd,.aro li,.dg-tags li,.dg-note,.dg-pan>p:not([class]),.dg-steps p,
-.lg a,.zoom-c,.zoom-a,.zoom-t em,.sic-map figcaption{font-family:Jost,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0}
-/* introductions */
-.pg p.intro,#p-accueil .home-intro p,#p-accueil .home-intro p:last-child{font-size:var(--t-lead)!important;line-height:1.65!important;font-weight:400!important}
-/* texte courant */
-#p-accueil .hero .lead,#p-presentation .lux-pres-part>p,#p-selection .dom-list li,#p-regions .rp-txt,.app-p,
-.fl .sheet .tag:nth-child(n),.dg-pan>p:not([class]),.sheet .serv,.tech dd,.art dd{font-size:var(--t-corps)!important;font-weight:400!important}
-#p-presentation .lux-pres-part>p{line-height:1.7!important}
-/* textes secondaires */
-.sheet .awd,.aro li,.dg-tags li,.dg-note,.lg a,.lg dd,.zoom-c,.zoom-a,.sic-map figcaption,.app-d,.pyr3-i li,.cc-facts span,
-.zoom-f li,.dg-steps p,.dg-card li,.dh-l span,.ft-contact a,footer .in p,.pk-txt>span{font-size:var(--t-petit)!important;font-weight:400!important}
-/* boutons et liens en capitales */
-.btn,.app-go,.pyr3-ex,.cards .label i{font-size:var(--t-bouton)!important;font-weight:400!important}
-.sheet .awd span,.sheet .serv span{font-family:'Bodoni Moda',Georgia,serif!important}
-</style>
-<style id="deux-polices">
-/* Deux polices dans les pages : Bodoni Moda droit pour le menu, les titres et les noms de catégories ; Jost pour tout le reste.
-   Cormorant italique uniquement pour le slogan de l'accueil et les citations. */
-/* petits libellés, liens et surtitres : un seul style */
-html:not(#_) :is(.kicker,.crumb,.reg,.dom-reg,.dom-no,.dom-go,.lux-caption small,.lux-land span,.rp-fr,.rp-dom,.rp-go,.pk-go,
-.tech dt,.serv span,.awd span,.coords dt,.art dt,.lg dt,.lg-k,.app-k,.zoom-k,.dh-k,.dom-trio figcaption,.vita-quote figcaption,
-.dg-fr,.dg-go,.dg-steps b,.dg-toggle span,.dg-grid label){font-family:Jost,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:.72rem!important;letter-spacing:.16em!important;text-transform:uppercase!important}
-html:not(#_) :is(.dom-go b,.dg-go b){font-family:inherit!important;font-weight:400!important}
-/* sous-titres italiens */
-html:not(#_) :is(.pk-it,span.it){font-family:Jost,Arial,sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--t-petit)!important;letter-spacing:.02em!important}
-/* intertitres de Présentation */
-html:not(#_) .lux-pres-h2{font-family:'Bodoni Moda',Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-size:1.5rem!important;letter-spacing:.03em!important}
-/* coordonnées et carte */
-html:not(#_) .coords dd{font-size:var(--t-lead)!important}
-html:not(#_) .sic-map text{font-family:Jost,Arial,sans-serif!important;font-style:normal!important}
-</style>
 <style id="reseaux">/* Pied de page : réseaux sociaux */
 .ft-contact .ft-social{display:flex;gap:10px;margin-top:8px}
 .ft-contact .ft-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #f3ece04d;border-radius:50%;transition:border-color .3s,background .3s}
 .ft-contact .ft-social a:hover,.ft-contact .ft-social a:focus-visible{border-color:#f3ece0;background:#f3ece01a}
 .ft-social svg{width:18px;height:18px;display:block}
+</style>
+<style id="polices">
+/* DEUX POLICES, PAS UNE DE PLUS. À garder en dernier dans le head.
+   Titres : Bodoni Moda, capitales, une seule graisse et un seul dessin (opsz fixe), 4 tailles.
+   Tout le reste : Jost 400 droit, 3 tailles (introduction, texte, petit libellé en capitales). */
+:root{--texte:Jost,Arial,sans-serif;--titre:'Bodoni Moda',Didot,Georgia,serif;
+--t-lead:1.15rem;--t-corps:1rem;--t-label:.75rem;
+--h-page:clamp(2.1rem,4vw,3.25rem);--h-section:clamp(1.45rem,2.2vw,1.8rem);--h-carte:1.45rem;--h-petit:1.1rem}
+html:not(#_) body,html:not(#_) body *{font-family:var(--texte)!important;font-style:normal!important;font-weight:400!important}
+/* texte courant */
+html:not(#_) :is(p,li,dd,small,figcaption,.pk-txt>span,.pk-it,span.it,.lg a,.zoom-a,.app-p,.app-d,.dh-l span,.cc-time span,.cc-facts span,.ft-contact a,.zoom-t em,.sig b,input,textarea){font-size:var(--t-corps)!important;letter-spacing:0!important}
+html:not(#_) .zoom-t em{text-transform:none!important}
+/* introductions, citations, chiffres clés */
+html:not(#_):not(#_) :is(.intro,.home-intro p,.vita-quote blockquote,.coords dd,.cc-facts b,.cc-time b,.dh-l b,.zoom-f b){font-size:var(--t-lead)!important;line-height:1.65!important;letter-spacing:0!important}
+html:not(#_):not(#_) .lux-pres-part>p{line-height:1.7!important}
+/* petits libellés, menu, liens et boutons : un seul style */
+html:not(#_):not(#_) :is(.top nav a,.kicker,.hero-tag,.crumb,.reg,.dom-reg,.dom-no,.dom-go,.lux-caption small,.lux-land span,.rp-fr,.rp-dom,.rp-go,.rp-no,.pk-go,
+.tech dt,.serv span,.awd span,.coords dt,.art dt,.lg dt,.lg-k,.app-k,.app-go,.zoom-k,.dh-k,.dom-trio figcaption,.vita-quote figcaption,.lux-pres-photo figcaption,
+.lux-pres-sign,.lux-pres-sign small,.ft-k,.pyr3-ex,.cards .label i,.btn,.dg-no,.dg-fr,.dg-go,.dg-steps b,.dg-toggle span,.dg-grid label){font-size:var(--t-label)!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+html:not(#_):not(#_) .sig b{letter-spacing:.14em!important}
+html:not(#_):not(#_) :is(sup){font-size:.7em!important}
+/* titres */
+html:not(#_):not(#_) body :is(h1,h2,h3,h4,.rp-it,.app-n,.pk-txt>b,.pyr3-n,.hs-v),html:not(#_):not(#_) body .pyr3-n span{font-family:var(--titre)!important;font-optical-sizing:none;font-variation-settings:'opsz' 20;font-style:normal!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+html:not(#_):not(#_) :is(h1,.hs-v){font-size:var(--h-page)!important;line-height:1.12!important}
+html:not(#_):not(#_) :is(h2,.rp-it){font-size:var(--h-section)!important;line-height:1.25!important}
+html:not(#_):not(#_) :is(.dom-name,.app-n,.pk-txt>b,.lux-caption h3){font-size:var(--h-carte)!important;line-height:1.2!important}
+html:not(#_):not(#_) :is(h3:not(.lux-caption h3),h4,.pyr3-n,.pyr3-n span,.lux-pres-h2){font-size:var(--h-petit)!important;line-height:1.35!important}
+html:not(#_):not(#_) .hs-v{font-size:min(var(--h-page),5.7vw)!important;white-space:nowrap}
+/* pyramide du Chianti : agrandie pour laisser respirer les textes */
+@media(min-width:821px){html:not(#_) .pyr3{grid-template-columns:320px minmax(0,1fr)}html:not(#_) .pyr3-svg{width:320px}html:not(#_) .pyr3-col{grid-template-rows:repeat(3,128px)}
+html:not(#_) .pyr3-i1{--lead:162px}html:not(#_) .pyr3-i2{--lead:107px}html:not(#_) .pyr3-i3{--lead:54px}}
 </style>
 </head><body>
 <header class="top">
