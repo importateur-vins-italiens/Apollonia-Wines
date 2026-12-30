@@ -941,12 +941,13 @@ html:not(#_):not(#_) :is(.top nav a,.kicker,.hero-tag,.crumb,.reg,.dom-reg,.dom-
 html:not(#_):not(#_) .sig b{letter-spacing:.14em!important}
 html:not(#_):not(#_) :is(sup){font-size:.7em!important}
 /* titres */
-html:not(#_):not(#_) body :is(h1,h2,h3,h4,.rp-it,.app-n,.pk-txt>b,.pyr3-n,.hs-v),html:not(#_):not(#_) body .pyr3-n span{font-family:var(--titre)!important;font-optical-sizing:none;font-variation-settings:'opsz' 20;font-style:normal!important;letter-spacing:.04em!important;text-transform:uppercase!important}
-html:not(#_):not(#_) :is(h1,.hs-v){font-size:var(--h-page)!important;line-height:1.12!important}
+html:not(#_):not(#_) body :is(h1,h2,h3,h4,.rp-it,.app-n,.pk-txt>b,.pyr3-n),html:not(#_):not(#_) body .pyr3-n span{font-family:var(--titre)!important;font-optical-sizing:none;font-variation-settings:'opsz' 20;font-style:normal!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+html:not(#_):not(#_) h1{font-size:var(--h-page)!important;line-height:1.12!important}
 html:not(#_):not(#_) :is(h2,.rp-it){font-size:var(--h-section)!important;line-height:1.25!important}
 html:not(#_):not(#_) :is(.dom-name,.app-n,.pk-txt>b,.lux-caption h3){font-size:var(--h-carte)!important;line-height:1.2!important}
 html:not(#_):not(#_) :is(h3:not(.lux-caption h3),h4,.pyr3-n,.pyr3-n span,.lux-pres-h2){font-size:var(--h-petit)!important;line-height:1.35!important}
-html:not(#_):not(#_) .hs-v{font-size:min(var(--h-page),5.7vw)!important;white-space:nowrap}
+/* seule exception, demandée par Simon : le titre de l'accueil garde sa police d'origine */
+html:not(#_):not(#_) body .hs-v{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic!important;font-weight:300!important;font-size:clamp(2.1rem,4.8vw,4.4rem)!important;line-height:1.1!important;letter-spacing:.015em!important;text-transform:none!important}
 /* pyramide du Chianti : agrandie pour laisser respirer les textes */
 @media(min-width:821px){html:not(#_) .pyr3{grid-template-columns:320px minmax(0,1fr)}html:not(#_) .pyr3-svg{width:320px}html:not(#_) .pyr3-col{grid-template-rows:repeat(3,128px)}
 html:not(#_) .pyr3-i1{--lead:162px}html:not(#_) .pyr3-i2{--lead:107px}html:not(#_) .pyr3-i3{--lead:54px}}
